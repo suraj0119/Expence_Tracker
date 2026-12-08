@@ -239,7 +239,7 @@ function TransactionForm({
         <div className="form-row">
           <div className="form-group">
             <label htmlFor="tx-amount" className="form-label">
-              Amount ($) *
+              Amount (₹) *
             </label>
             <input
               id="tx-amount"
