@@ -1,0 +1,228 @@
+/* Individual transaction table row & responsive mobile card */
+.transaction-row {
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.12s ease;
+}
+
+.transaction-row:last-child {
+  border-bottom: none;
+}
+
+.transaction-row:hover {
+  background-color: var(--bg-muted);
+}
+
+.transaction-row--editing {
+  background-color: var(--accent-primary-soft);
+}
+
+.transaction-row td {
+  padding: 12px 8px;
+  vertical-align: middle;
+  font-size: 0.86rem;
+  color: var(--text-primary);
+}
+
+.transaction-row td:first-child {
+  padding-left: 14px;
+}
+
+.transaction-row td:last-child {
+  padding-right: 14px;
+}
+
+.tx-cell-title {
+  min-width: 110px;
+}
+
+.tx-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tx-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.tx-indicator--income {
+  background-color: var(--income-color);
+}
+
+.tx-indicator--expense {
+  background-color: var(--expense-color);
+}
+
+.tx-title-text {
+  font-weight: 600;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.tx-category-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tx-date-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.tx-type-pill {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.tx-type-pill--income {
+  background-color: var(--income-bg);
+  color: var(--income-color);
+}
+
+.tx-type-pill--expense {
+  background-color: var(--expense-bg);
+  color: var(--expense-color);
+}
+
+.tx-cell-amount {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tx-amount--income {
+  color: var(--income-color);
+}
+
+.tx-amount--expense {
+  color: var(--expense-color);
+}
+
+.tx-cell-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tx-action-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tx-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.tx-icon-btn--edit:hover {
+  background-color: var(--accent-primary-soft);
+  border-color: #bfdbfe;
+  color: var(--accent-primary);
+}
+
+.tx-icon-btn--delete:hover {
+  background-color: var(--expense-bg);
+  border-color: var(--expense-border);
+  color: var(--expense-color);
+}
+
+.tx-confirm-delete {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tx-confirm-btn {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--expense-color);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.tx-confirm-btn:hover {
+  background-color: #b91c1c;
+}
+
+.tx-cancel-btn {
+  padding: 5px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.tx-cancel-btn:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* Mobile stacked card layout */
+@media (max-width: 720px) {
+  .transaction-row {
+    display: block;
+    padding: 14px 16px;
+  }
+
+  .transaction-row td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 0;
+    border: none;
+  }
+
+  .transaction-row td::before {
+    content: attr(data-label);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-right: 12px;
+  }
+
+  .transaction-row td.tx-cell-title {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 6px;
+  }
+
+  .transaction-row td.tx-cell-title::before {
+    display: none;
+  }
+
+  .tx-cell-actions {
+    padding-top: 8px;
+  }
+}
